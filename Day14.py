@@ -252,3 +252,216 @@ def palChecker(string):
 
 # string="abcdcbe"
 # print(palChecker(string))
+
+#链表构建
+#node类
+class Node(object):
+    def __init__(self,value):
+        self.value=value
+        self.next=None
+
+    def getData(self):
+        return self.value
+
+    def getNext(self):
+        return self.next
+
+    def setData(self,newvalue):
+        self.value=newvalue
+
+    def setNext(self,newnext):
+        self.next=newnext
+
+# temp=Node(93)
+# print(temp.getData())
+# print(temp.getNext())
+
+class UnorderedList(object):
+    def __init__(self):
+        self.head=None
+    def isEmpty(self):
+        return self.head==None
+    def add(self,item):
+        temp=Node(item)
+        temp.setNext(self.head)
+        self.head=temp
+    def length(self):
+        count=0
+        collection=self.head
+        while collection != None:
+            count+=1
+            collection=collection.getNext()
+        return count
+    def search(self,item):
+        found=False
+        current=self.head
+        while current!=None and found==False:
+            print(current)
+            if item==current.getData():
+                found=True
+            else:
+                current=current.getNext()
+        return found
+    def remove(self,item):
+        found=False
+        current=self.head
+        previous=None
+        while current!=None and found==False:
+            if item==current.getData():
+                found=True
+                if previous==None:
+                    self.head=current.getNext()
+                else:
+                    previous.next=current.getNext()
+            else:
+                previous = current
+                current=current.getNext()
+        if found:
+            print("deleted")
+        else:
+            print("not found")
+
+# if __name__=="__main__":
+#     mylist=UnorderedList()
+#     mylist.add(1)
+#     mylist.add(2)
+#     mylist.add(3)
+#     print(mylist.length())
+#     mylist.remove(2)
+#     print(mylist.length())
+
+#有序列表
+class OrderedList(object):
+    def __init__(self):
+        self.head=None
+    def isEmpty(self):
+        return self.head==None
+    def length(self):
+        count=0
+        collection=self.head
+        while collection != None:
+            count+=1
+            collection=collection.getNext()
+        return count
+    def search(self,item):
+        found=False
+        current=self.head
+        stop = False
+        while current!=None and found==False and stop==False:
+            print(current)
+            if item==current.getData():
+                found=True
+            else:
+                if item<current.getData():
+                    stop=True
+                else:
+                    current=current.getNext()
+        return found
+    def remove(self,item):
+        found=False
+        current=self.head
+        previous=None
+        stop = False
+        while current!=None and found==False and stop==False:
+            if item==current.getData():
+                found=True
+                if previous==None:
+                    self.head=current.getNext()
+                else:
+                    previous.next=current.getNext()
+            else:
+                if item<current.getData():
+                    stop=True
+                else:
+                    previous = current
+                    current=current.getNext()
+        if found:
+            print("deleted")
+        else:
+            print("not found")
+
+    def add(self,item):
+        current=self.head
+        previous=None
+        while current!=None:
+            if item<current.getData():
+                break
+            else:
+                previous=current
+                current=current.getNext()
+        if previous==None:
+            temp = Node(item)
+            self.head=temp
+            temp.next = current
+        else:
+            temp=Node(item)
+            previous.next=temp
+            temp.next=current
+
+#递归学习
+def listsum(numlist):
+    if len(numlist)==1:
+        return numlist[0]
+    else:
+        return numlist[0]+listsum(numlist[1:])
+
+#将整数转换为2-16进制字符串
+def toStr(n,base):
+    stringbase="0123456789ABCDEF"
+    if n<base:
+        return stringbase[n]
+    else:
+        return toStr(n//base,base)+stringbase[n%base]
+
+#将整数转换为2-16进制字符串(Stack)
+result = []
+def toStrStack(n,base):
+    rstack = Stack()
+    stringbase = "0123456789ABCDEF"
+    if n<base:
+        rstack.push(stringbase[n])
+    else:
+        rstack.push(stringbase[n%base])
+        toStrStack(n // base, base)
+    while not rstack.isEmpty():
+        result.append(rstack.pop())
+        print(result)
+    return "".join(result)
+
+# if __name__ == "__main__":
+#     print(toStrStack(4,2))
+
+# print(toStr(5,2))
+
+#用小乌龟模块绘制螺旋线
+# if __name__=="__main__":
+#     from turtle import *
+#     myTurtle=Turtle()
+#     myWin=myTurtle.getscreen()
+#
+#     def drawspiral(myTurtle,linelen):
+#         if linelen>0:
+#             myTurtle.forward(linelen)
+#             myTurtle.right(90)
+#             drawspiral(myTurtle,linelen-5)
+#     drawspiral(myTurtle,100)
+#     print("done")
+#     myWin.exitonclick()
+
+#递归绘制分形树
+if __name__=="__main__":
+    from turtle import *
+    myTurtle=Turtle()
+    myWin=myTurtle.getscreen()
+
+    def drawtree(myTurtle,linelen):
+        if linelen>5:
+            myTurtle.forward(linelen)
+            myTurtle.right(20)
+            drawtree(myTurtle,linelen-15)
+            myTurtle.left(40)
+            drawtree(myTurtle,linelen-10)
+            myTurtle.right(20)
+            myTurtle.backward(linelen)
+    drawtree(myTurtle,100)
+    print("done")
