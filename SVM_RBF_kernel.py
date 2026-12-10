@@ -118,7 +118,7 @@ def try_linear_kernel():
     plt.show()
 
 def try_rbf_kernel():
-    model=SVC(kernel="rbf",C=1.0,gamma=1)
+    model=SVC(kernel="rbf",C=1.0,gamma=5)
     model.fit(training_set,label_train)
     #绘图
     #横轴、纵轴分别生成200个坐标
@@ -172,4 +172,4 @@ def try_rbf_kernel():
     plt.show()
 
 # try_linear_kernel()
-# try_rbf_kernel()
+try_rbf_kernel()
